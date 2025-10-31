@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Gauge – Figma 1:1</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" role="application" aria-label="Digital Gauge">
+    <div class="stage-wrapper">
+      <div class="stage">
+      <!-- Original Vertical Dial Design -->
+      <div class="dials" id="original-dials" style="display: none;">
+        <section class="dial" id="dial-rpm" aria-label="RPM dial">
+          <div class="dial-frame" data-width="500" data-height="230">
+            <div class="dial-fill" id="rpm-gage-movement"></div>
+            <div class="dial-border"></div>
+            <div class="value value-rpm"><span id="rpmText">0</span></div>
+            <div class="badge badge-gear" id="gearBadge"><span id="gearText">1st</span></div>
+            <div class="badge badge-unit"><span id="rpmUnit">rpm x 1,000</span></div>
+          </div>
+        </section>
+
+        <section class="dial" id="dial-speed" aria-label="Speed dial">
+          <div class="dial-frame" data-width="500" data-height="230">
+            <div class="dial-fill" id="speed-gage-movement"></div>
+            <div class="dial-border"></div>
+            <div class="value value-speed"><span id="speedText">0</span></div>
+            <div class="badge badge-gear badge-hidden"><span>gear</span></div>
+            <div class="badge badge-unit"><span id="speedUnit">mph</span></div>
+          </div>
+        </section>
+      </div>
+      
+      <!-- New Horizontal Bar Design -->
+      <div class="horizontal-dashboard" id="horizontal-dashboard" style="display: flex;">
+        <!-- Alerts (Top Left) -->
+        <div class="alerts">
+          <div class="alert" id="tcAlert">
+            <span class="alert-text">TC</span>
+          </div>
+          <div class="alert" id="absAlert">
+            <span class="alert-text">ABS</span>
+          </div>
+        </div>
+        
+        <!-- Gear Display (Top Center) -->
+        <div class="gear-display">
+          <div class="gear-container">
+            <div class="gear-inactive gear-left" id="gearLeft">2</div>
+            <div class="gear-current" id="gearCurrent">3</div>
+            <div class="gear-inactive gear-right" id="gearRight">4</div>
+          </div>
+        </div>
+        
+        <!-- Tachometer (Middle) -->
+        <div class="tachometer">
+          <div class="rpm-display">
+            <span class="rpm-text" id="horizontalRpmText">4.5</span>
+          </div>
+          <div class="tachometer-bar">
+            <div class="tachometer-background" id="tachometerBackground">
+              <div class="tachometer-ticks"></div>
+            </div>
+            <div class="tachometer-movement" id="tachometerMovement"></div>
+          </div>
+        </div>
+        
+        <!-- Speed Display (Bottom Right) -->
+        <div class="speed-display">
+          <span class="speed-number" id="horizontalSpeedText">123</span>
+          <span class="speed-unit">mph</span>
+        </div>
+        
+        <!-- Boost Meter (Bottom Left) -->
+        <div class="boost-meter">
+          <div class="boost-background" id="boostBackground">
+            <div class="boost-ticks"></div>
+          </div>
+          <div class="boost-movement" id="boostMovement"></div>
+          <div class="boost-label">boost</div>
+        </div>
+      </div>
+      
+      <div class="controls">
+        <div class="set-speed">
+          <div class="label">target speed: <span id="setSpeedText">0</span> mph</div>
+          <input id="setSpeedSlider" type="range" min="0" max="160" step="1" value="0" />
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
+
+
